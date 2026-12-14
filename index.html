@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kilko — Let it click. Find what breaks.</title>
+<meta name="description" content="Kilko is a free QA clickthrough service. Send your website URL and Kilko clicks through it like a first-time user, then emails you a plain-language report of what broke.">
+<meta property="og:title" content="Kilko — Let it click. Find what breaks.">
+<meta property="og:description" content="Free QA clickthrough for indie makers and small teams. Send a URL, get a report of what broke.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="kilko-logo.jpg">
+<link rel="icon" href="kilko-logo.jpg" type="image/jpeg">
+<style>
+  :root{
+    --bg:#050807;
+    --panel:#0b100d;
+    --panel-2:#0f1712;
+    --line:#1e2b21;
+    --text:#f2f7f3;
+    --muted:#a9bbae;
+    --green:#7cfc00;
+    --green-dark:#3fae00;
+    --green-soft:rgba(124,252,0,.12);
+    --radius:16px;
+    --max:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--green)}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  .skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip:focus{position:static;width:auto;height:auto;padding:8px 16px;display:inline-block}
+
+  header{border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);font-weight:800;letter-spacing:.04em;font-size:1.15rem}
+  .brand img{width:44px;height:44px;object-fit:cover;border-radius:10px}
+  .nav nav{display:flex;gap:20px;flex-wrap:wrap}
+  .nav nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
+  .nav nav a:hover{color:var(--text)}
+
+  .hero{padding:56px 0 40px;text-align:center}
+  .hero img.logo{width:min(520px,92vw);height:auto;border-radius:20px;display:block;margin:0 auto 8px}
+  .tagline{font-size:clamp(1.9rem,5vw,3rem);font-weight:800;line-height:1.15;margin:18px 0 12px}
+  .tagline .accent{color:var(--green)}
+  .lede{max-width:680px;margin:0 auto;color:var(--muted);font-size:1.1rem}
+  .pill{display:inline-block;margin-top:20px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--green-soft);color:var(--green);font-size:.9rem;font-weight:600}
+
+  section{padding:44px 0}
+  h2{font-size:clamp(1.5rem,3.5vw,2rem);margin:0 0 10px;line-height:1.25}
+  .section-lede{color:var(--muted);max-width:720px;margin:0 0 28px}
+
+  .scan-card{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px;
+    max-width:720px;
+    margin:0 auto;
+  }
+  .scan-card h2{text-align:center}
+  .scan-card .section-lede{text-align:center;margin-left:auto;margin-right:auto}
+  form{display:grid;gap:16px}
+  label{font-weight:600;display:block;margin-bottom:6px}
+  .hint{color:var(--muted);font-size:.9rem;font-weight:400}
+  input[type="url"],input[type="email"]{
+    width:100%;
+    padding:14px 16px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:#060a07;
+    color:var(--text);
+    font-size:1rem;
+  }
+  input::placeholder{color:#6d7f70}
+  input[aria-invalid="true"]{border-color:#ff6b6b}
+  .error{color:#ff9b9b;font-size:.92rem;min-height:1.2em;margin:0}
+  button[type="submit"]{
+    background:var(--green);
+    color:#0a1400;
+    border:0;
+    border-radius:12px;
+    padding:16px 20px;
+    font-size:1.05rem;
+    font-weight:800;
+    cursor:pointer;
+  }
+  button[type="submit"]:hover{background:#93ff2e}
+  .form-note{color:var(--muted);font-size:.92rem;margin:0;text-align:center}
+  .prepared{
+    display:none;
+    border:1px solid var(--green-dark);
+    background:var(--green-soft);
+    border-radius:12px;
+    padding:16px;
+  }
+  .prepared.show{display:block}
+  .prepared p{margin:0 0 10px}
+  .prepared a.button{
+    display:inline-block;
+    background:var(--green);
+    color:#0a1400;
+    font-weight:800;
+    text-decoration:none;
+    padding:12px 18px;
+    border-radius:10px;
+  }
+  .prepared code{word-break:break-all;color:var(--muted);font-size:.88rem}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:24px;
+  }
+  .card h3{margin:0 0 8px;font-size:1.1rem}
+  .card p{margin:0;color:var(--muted)}
+  .step-num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:36px;height:36px;border-radius:50%;
+    background:var(--green);color:#0a1400;font-weight:800;margin-bottom:14px;
+  }
+  ul.checks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  ul.checks li{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  }
+  ul.checks strong{display:block;margin-bottom:2px}
+  ul.checks span{color:var(--muted)}
+
+  .report{
+    background:#070b08;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px;
+    overflow-x:auto;
+  }
+  .report .sample-label{
+    display:inline-block;background:var(--green-soft);color:var(--green);
+    border:1px solid var(--line);border-radius:999px;
+    padding:4px 12px;font-size:.85rem;font-weight:700;margin-bottom:16px;
+  }
+  .report h3{margin:0 0 6px}
+  .report .meta{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+  .report h4{margin:20px 0 6px;font-size:1rem;color:var(--green)}
+  .report p,.report li{color:#d8e4da}
+  .report ul{margin:6px 0;padding-left:20px}
+  .verdict{
+    border-left:4px solid var(--green);
+    background:var(--green-soft);
+    padding:12px 16px;border-radius:0 12px 12px 0;
+  }
+
+  .safety{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px;
+  }
+  .safety ul{margin:12px 0 0;padding-left:20px;color:var(--muted)}
+  .safety li{margin-bottom:8px}
+  .safety strong{color:var(--text)}
+
+  .price{
+    text-align:center;
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:36px 28px;
+  }
+  .price .amount{font-size:3rem;font-weight:800;color:var(--green);line-height:1;margin:10px 0}
+  .price p{color:var(--muted);max-width:560px;margin:0 auto}
+
+  footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);font-size:.95rem}
+  .footer-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  @media (max-width:560px){
+    .hero{padding:36px 0 28px}
+    section{padding:34px 0}
+    .scan-card,.safety,.report,.price{padding:22px 18px}
+    .nav nav{gap:14px}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#scan">Skip to scan request</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Kilko home">
+      <img src="kilko-logo.jpg" alt="" width="44" height="44">
+      KILKO
+    </a>
+    <nav aria-label="Page sections">
+      <a href="#how">How it works</a>
+      <a href="#checks">What it checks</a>
+      <a href="#sample">Sample report</a>
+      <a href="#safety">Safety</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <img class="logo" src="kilko-logo.jpg" alt="Kilko robot logo: a white robot with glowing green eyes clicking above the word KLIKO" width="1280" height="853">
+      <h1 class="tagline">Let it click. <span class="accent">Find what breaks.</span></h1>
+      <p class="lede">Kilko clicks through your website like a first-time user, presses the buttons, fills the forms with fake test data, and emails you a plain-language report of everything that broke.</p>
+      <p class="pill">Free while Kilko is in early access</p>
+    </div>
+
+    <section id="scan" aria-labelledby="scan-heading">
+      <div class="scan-card">
+        <h2 id="scan-heading">Request a free scan</h2>
+        <p class="section-lede">Enter your website and the email for your report. This prepares a scan request in your email app, addressed to Kilko. You press send, we run the scan, and your report comes back by email.</p>
+        <form id="scan-form" novalidate>
+          <div>
+            <label for="site-url">Website URL</label>
+            <input type="url" id="site-url" name="site-url" placeholder="https://your-website.com" autocomplete="url" inputmode="url" required aria-describedby="url-error">
+            <p class="error" id="url-error" role="alert"></p>
+          </div>
+          <div>
+            <label for="report-email">Your email <span class="hint">(for the report)</span></label>
+            <input type="email" id="report-email" name="report-email" placeholder="you@example.com" autocomplete="email" required aria-describedby="email-error">
+            <p class="error" id="email-error" role="alert"></p>
+          </div>
+          <button type="submit">Prepare my scan request</button>
+          <p class="form-note">No account, no card. Scans are run for you and reports are emailed back, usually within a few days while Kilko is in early access.</p>
+          <div class="prepared" id="prepared" aria-live="polite">
+            <p><strong>Your scan request is ready.</strong> Open it in your email app and press send. Nothing is submitted until you do.</p>
+            <p><a class="button" id="mailto-link" href="mailto:kilko.scans@gmail.com">Open scan request email</a></p>
+            <p class="hint">If the button does not open your email app, write to <a href="mailto:kilko.scans@gmail.com">kilko.scans@gmail.com</a> with your website URL and where to send the report.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="how" aria-labelledby="how-heading">
+      <h2 id="how-heading">How it works</h2>
+      <p class="section-lede">Built for indie makers, small agencies and small organisations who cannot afford a QA team, but still need someone to actually click everything before their users do.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3>Send your URL</h3>
+          <p>Request a scan above. Public pages work best. Kilko visits your site the way a new visitor would, with no login and no special setup.</p>
+        </article>
+        <article class="card">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3>Kilko clicks through</h3>
+          <p>It follows links, presses buttons and fills forms with clearly fake test data, watching for errors, failed requests and controls that do nothing.</p>
+        </article>
+        <article class="card">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3>You get the report</h3>
+          <p>A plain-language email report: what broke, what gave no visible response, what was skipped for safety, and what worked.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="checks" aria-labelledby="checks-heading">
+      <h2 id="checks-heading">What it checks</h2>
+      <p class="section-lede">The things that quietly cost you sign-ups, sales and trust when nobody has clicked them since launch day.</p>
+      <ul class="checks">
+        <li><strong>Buttons and links</strong><span>Every clickable element it can reach, pressed and observed for a visible response.</span></li>
+        <li><strong>Forms, with fake data</strong><span>Fields filled with test values like “Test User” and test@example.com, so validation and dead ends surface safely.</span></li>
+        <li><strong>Console and page errors</strong><span>JavaScript errors that break features silently, recorded in the order they happened.</span></li>
+        <li><strong>Failed requests</strong><span>Broken API calls, missing files and network failures behind the page.</span></li>
+        <li><strong>Unresponsive elements</strong><span>Controls that look alive but do nothing when clicked, flagged separately from real errors.</span></li>
+        <li><strong>Hidden and disabled controls</strong><span>Buttons your visitors cannot reach or use, listed so you can decide if that is intended.</span></li>
+      </ul>
+    </section>
+
+    <section id="sample" aria-labelledby="sample-heading">
+      <h2 id="sample-heading">Sample report</h2>
+      <p class="section-lede">This is the real format Kilko reports use, shown with sample findings so you can see exactly what lands in your inbox.</p>
+      <div class="report">
+        <span class="sample-label">Sample report — illustrative findings</span>
+        <h3>QA Clickthrough — https://your-website.com/</h3>
+        <p class="meta">Run: sample. Max steps 60, max depth 2.</p>
+        <p class="verdict"><strong>Verdict:</strong> Tried 24 interactions across 3 page(s). 2 broke, 1 gave no visible response, 1 skipped, 4 not interactable.</p>
+
+        <h4>Everything that broke</h4>
+        <ul>
+          <li><strong>“Book a call” (button)</strong> on the homepage — click raised a page error and the booking panel never opened.</li>
+          <li><strong>Newsletter form</strong> in the footer — submitting fake test data failed with a network request error (404).</li>
+        </ul>
+
+        <h4>No visible response (not errors)</h4>
+        <ul>
+          <li><strong>“Watch demo” (button)</strong> — click produced no observable change and no error. Not counted as broken.</li>
+        </ul>
+
+        <h4>Skipped (safety)</h4>
+        <ul>
+          <li><strong>“Pay now” (button)</strong> — skipped. Kilko never pays, checks out, deletes, or sends real messages.</li>
+        </ul>
+
+        <h4>What worked</h4>
+        <ul>
+          <li>Main navigation, pricing toggle and contact form validation all responded as expected.</li>
+        </ul>
+
+        <h4>Notes</h4>
+        <ul>
+          <li>Only fake test data was typed (Test User, test@example.com, 0000000000). No real personal data was used.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="safety" aria-labelledby="safety-heading">
+      <div class="safety">
+        <h2 id="safety-heading">Safety promise</h2>
+        <p class="section-lede" style="margin-bottom:0">Kilko is designed to explore, not to transact. These rules are built into the scanner itself, not left to chance.</p>
+        <ul>
+          <li><strong>Never pays or checks out.</strong> Payment and checkout controls are skipped.</li>
+          <li><strong>Never deletes anything.</strong> Destructive actions are out of bounds.</li>
+          <li><strong>Never sends real messages.</strong> Forms that would email or message real people are filled, not submitted.</li>
+          <li><strong>Fake test data only.</strong> Names, emails and numbers are obvious test values.</li>
+          <li><strong>Honest reporting.</strong> “No visible response” is reported separately from “broke”, so you are never sold a false alarm.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="pricing" aria-labelledby="pricing-heading">
+      <div class="price">
+        <h2 id="pricing-heading">Pricing</h2>
+        <p class="amount">Free</p>
+        <p>Kilko is free while it is in early access. Send a URL, get a report, fix what matters. If paid plans arrive later, early users will hear about it first, and nothing you request now will be charged.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <p><strong>KILKO</strong> — Let it click. Find what breaks.</p>
+    <p>Scan requests and questions: <a href="mailto:kilko.scans@gmail.com">kilko.scans@gmail.com</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('scan-form');
+  var urlInput = document.getElementById('site-url');
+  var emailInput = document.getElementById('report-email');
+  var urlError = document.getElementById('url-error');
+  var emailError = document.getElementById('email-error');
+  var prepared = document.getElementById('prepared');
+  var mailtoLink = document.getElementById('mailto-link');
+
+  function normaliseUrl(value) {
+    var trimmed = value.trim();
+    if (!trimmed) return '';
+    if (!/^https?:\/\//i.test(trimmed)) trimmed = 'https://' + trimmed;
+    return trimmed;
+  }
+
+  function validate() {
+    var ok = true;
+    var url = normaliseUrl(urlInput.value);
+    var email = emailInput.value.trim();
+
+    urlError.textContent = '';
+    emailError.textContent = '';
+    urlInput.removeAttribute('aria-invalid');
+    emailInput.removeAttribute('aria-invalid');
+
+    if (!url) {
+      urlError.textContent = 'Please enter your website URL.';
+      urlInput.setAttribute('aria-invalid', 'true');
+      ok = false;
+    } else {
+      try {
+        var parsed = new URL(url);
+        if (!parsed.hostname.includes('.')) throw new Error('no dot');
+      } catch (e) {
+        urlError.textContent = 'That does not look like a website URL. Try https://your-website.com';
+        urlInput.setAttribute('aria-invalid', 'true');
+        ok = false;
+      }
+    }
+
+    if (!email) {
+      emailError.textContent = 'Please enter the email for your report.';
+      emailInput.setAttribute('aria-invalid', 'true');
+      ok = false;
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      emailError.textContent = 'That does not look like an email address.';
+      emailInput.setAttribute('aria-invalid', 'true');
+      ok = false;
+    }
+
+    return ok ? { url: url, email: email } : null;
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var data = validate();
+    if (!data) {
+      prepared.classList.remove('show');
+      var firstInvalid = form.querySelector('[aria-invalid="true"]');
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    var subject = 'Kilko scan request: ' + data.url;
+    var body = [
+      'Hi Kilko,',
+      '',
+      'Please run a free QA clickthrough scan on my website.',
+      '',
+      'Website: ' + data.url,
+      'Send the report to: ' + data.email,
+      '',
+      'I understand Kilko clicks through public pages, uses fake test data only, and never pays, checks out, deletes, or sends real messages.',
+      '',
+      'Thanks!'
+    ].join('\n');
+
+    mailtoLink.href = 'mailto:kilko.scans@gmail.com'
+      + '?subject=' + encodeURIComponent(subject)
+      + '&body=' + encodeURIComponent(body);
+
+    prepared.classList.add('show');
+    mailtoLink.focus();
+  });
+
+  [urlInput, emailInput].forEach(function (input) {
+    input.addEventListener('input', function () {
+      prepared.classList.remove('show');
+    });
+  });
+})();
+</script>
+</body>
+</html>
