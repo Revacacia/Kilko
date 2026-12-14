@@ -10,184 +10,231 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="kilko-logo.jpg">
 <link rel="icon" href="kilko-logo.jpg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#050807;
-    --panel:#0b100d;
-    --panel-2:#0f1712;
-    --line:#1e2b21;
-    --text:#f2f7f3;
-    --muted:#a9bbae;
+    --bg:#0a0b0a;
+    --band:#0e100e;
+    --panel:#121512;
+    --panel-2:#171a17;
+    --line:rgba(255,255,255,.08);
+    --line-strong:rgba(255,255,255,.16);
+    --text:#f4f6f4;
+    --muted:#9aa39b;
+    --faint:#626a63;
     --green:#7cfc00;
-    --green-dark:#3fae00;
-    --green-soft:rgba(124,252,0,.12);
-    --radius:16px;
-    --max:1080px;
+    --green-dim:#4da300;
+    --red:#ff6b5e;
+    --amber:#ffb224;
+    --max:1240px;
+    --pad:clamp(20px,4vw,48px);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    margin:0;
-    background:var(--bg);
-    color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.6;letter-spacing:-.011em;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   }
-  a{color:var(--green)}
-  a:hover{text-decoration:underline}
-  :focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  ::selection{background:var(--green);color:#0a1400}
+  a{color:var(--text);text-decoration-color:var(--green-dim);text-underline-offset:3px}
+  a:hover{text-decoration-color:var(--green)}
+  :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
   .skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
   .skip:focus{position:static;width:auto;height:auto;padding:8px 16px;display:inline-block}
+  .mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+  .eyebrow{
+    font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:500;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    display:flex;align-items:center;gap:10px;margin:0 0 20px;
+  }
+  .eyebrow::before{content:"";width:24px;height:1px;background:var(--green);flex:none}
+  .eyebrow .num{color:var(--green)}
+  h1,h2,h3{font-family:"Space Grotesk","Inter",sans-serif;font-weight:600;letter-spacing:-.02em;margin:0}
+  h2{font-size:clamp(30px,4vw,44px);line-height:1.08}
+  h2 .dim{color:var(--faint)}
+  .lede{color:var(--muted);font-size:17px;line-height:1.65;max-width:560px;margin:20px 0 0}
 
-  header{border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);font-weight:800;letter-spacing:.04em;font-size:1.15rem}
-  .brand img{width:44px;height:44px;object-fit:cover;border-radius:10px}
-  .nav nav{display:flex;gap:20px;flex-wrap:wrap}
-  .nav nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
+  /* nav */
+  header{position:sticky;top:0;z-index:20;background:rgba(10,11,10,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:.06em;font-size:17px}
+  .brand img{width:32px;height:32px;object-fit:cover;border-radius:7px}
+  .brand .dot{color:var(--green)}
+  .nav nav{display:flex;gap:28px}
+  .nav nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;transition:color .15s}
   .nav nav a:hover{color:var(--text)}
-
-  .hero{padding:56px 0 40px;text-align:center}
-  .hero img.logo{width:min(520px,92vw);height:auto;border-radius:20px;display:block;margin:0 auto 8px}
-  .tagline{font-size:clamp(1.9rem,5vw,3rem);font-weight:800;line-height:1.15;margin:18px 0 12px}
-  .tagline .accent{color:var(--green)}
-  .lede{max-width:680px;margin:0 auto;color:var(--muted);font-size:1.1rem}
-  .pill{display:inline-block;margin-top:20px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--green-soft);color:var(--green);font-size:.9rem;font-weight:600}
-
-  section{padding:44px 0}
-  h2{font-size:clamp(1.5rem,3.5vw,2rem);margin:0 0 10px;line-height:1.25}
-  .section-lede{color:var(--muted);max-width:720px;margin:0 0 28px}
-
-  .scan-card{
-    background:linear-gradient(180deg,var(--panel-2),var(--panel));
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:28px;
-    max-width:720px;
-    margin:0 auto;
+  .nav-cta{
+    font-size:14px;font-weight:600;text-decoration:none;color:#0a1400;background:var(--text);
+    padding:8px 16px;border-radius:999px;transition:background .15s;white-space:nowrap;
   }
-  .scan-card h2{text-align:center}
-  .scan-card .section-lede{text-align:center;margin-left:auto;margin-right:auto}
-  form{display:grid;gap:16px}
-  label{font-weight:600;display:block;margin-bottom:6px}
-  .hint{color:var(--muted);font-size:.9rem;font-weight:400}
+  .nav-cta:hover{background:var(--green)}
+
+  /* hero */
+  .hero{padding:clamp(64px,9vw,120px) 0 clamp(56px,7vw,88px);border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,6vw,80px);align-items:start}
+  .status{
+    display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-strong);
+    border-radius:999px;padding:5px 12px 5px 10px;font-family:"JetBrains Mono",monospace;
+    font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:28px;
+  }
+  .status i{width:7px;height:7px;border-radius:50%;background:var(--green);flex:none;animation:pulse 2.4s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  h1{font-size:clamp(44px,6.2vw,76px);line-height:1.02;letter-spacing:-.03em}
+  h1 .dim{display:block;color:var(--faint)}
+  h1 .accent{color:var(--green)}
+  .hero .lede{font-size:18px;max-width:520px}
+  .hero-actions{display:flex;align-items:center;gap:24px;margin-top:36px;flex-wrap:wrap}
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:10px;background:var(--green);color:#0a1400;
+    font-weight:600;font-size:15px;text-decoration:none;padding:14px 24px;border-radius:999px;
+    border:0;cursor:pointer;transition:transform .15s,background .15s;font-family:inherit;
+  }
+  .btn-primary:hover{background:#93ff2e;transform:translateY(-1px)}
+  .btn-primary .arr{font-family:"JetBrains Mono",monospace;font-weight:700}
+  .text-link{font-size:15px;font-weight:500;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-strong);padding-bottom:2px}
+  .text-link:hover{color:var(--text);border-color:var(--green)}
+  .hero-meta{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);display:flex;gap:32px;flex-wrap:wrap}
+  .hero-meta div{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--faint);letter-spacing:.04em}
+  .hero-meta strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:20px;color:var(--text);letter-spacing:-.01em;margin-bottom:2px}
+
+  /* product panel */
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .panel-head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px 16px;border-bottom:1px solid var(--line);background:var(--band);
+    font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);
+  }
+  .panel-head .dots{display:flex;gap:6px}
+  .panel-head .dots i{width:9px;height:9px;border-radius:50%;background:#2a2f2a;display:block}
+  .panel-head .dots i:first-child{background:var(--green-dim)}
+  .panel-body{padding:20px}
+  .run-line{display:flex;justify-content:space-between;gap:12px;font-family:"JetBrains Mono",monospace;font-size:12.5px;padding:9px 0;border-bottom:1px dashed var(--line);color:var(--muted)}
+  .run-line:last-child{border-bottom:0}
+  .run-line b{color:var(--text);font-weight:500}
+  .tag{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:2px 8px;border-radius:4px;white-space:nowrap}
+  .tag-broke{color:var(--red);background:rgba(255,107,94,.1)}
+  .tag-quiet{color:var(--amber);background:rgba(255,178,36,.1)}
+  .tag-pass{color:var(--green);background:rgba(124,252,0,.1)}
+  .tag-skip{color:var(--muted);background:rgba(255,255,255,.06)}
+  .verdict-line{margin-top:16px;padding:14px 16px;background:var(--band);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:0 8px 8px 0;font-size:14px;color:var(--muted)}
+  .verdict-line strong{color:var(--text)}
+  .panel-caption{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--faint);letter-spacing:.06em;text-transform:uppercase;margin-top:14px}
+
+  /* sections */
+  section{padding:clamp(64px,8vw,104px) 0;border-bottom:1px solid var(--line)}
+  section.band{background:var(--band)}
+  .sec-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+  .sec-head .lede{margin:0;justify-self:end}
+
+  /* scan form */
+  .scan-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,80px);align-items:start}
+  .scan-aside img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+  .scan-aside figcaption{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--faint);letter-spacing:.06em;text-transform:uppercase;margin-top:12px}
+  figure{margin:0}
+  form{display:grid;gap:24px}
+  label{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:10px}
+  label .hint{text-transform:none;letter-spacing:0;color:var(--faint)}
   input[type="url"],input[type="email"]{
-    width:100%;
-    padding:14px 16px;
-    border-radius:12px;
-    border:1px solid var(--line);
-    background:#060a07;
-    color:var(--text);
-    font-size:1rem;
+    width:100%;padding:16px 18px;border-radius:10px;border:1px solid var(--line-strong);
+    background:var(--panel);color:var(--text);font-size:16px;font-family:"JetBrains Mono",monospace;
+    transition:border-color .15s;
   }
-  input::placeholder{color:#6d7f70}
-  input[aria-invalid="true"]{border-color:#ff6b6b}
-  .error{color:#ff9b9b;font-size:.92rem;min-height:1.2em;margin:0}
-  button[type="submit"]{
-    background:var(--green);
-    color:#0a1400;
-    border:0;
-    border-radius:12px;
-    padding:16px 20px;
-    font-size:1.05rem;
-    font-weight:800;
-    cursor:pointer;
-  }
-  button[type="submit"]:hover{background:#93ff2e}
-  .form-note{color:var(--muted);font-size:.92rem;margin:0;text-align:center}
-  .prepared{
-    display:none;
-    border:1px solid var(--green-dark);
-    background:var(--green-soft);
-    border-radius:12px;
-    padding:16px;
-  }
+  input::placeholder{color:var(--faint)}
+  input:focus{outline:none;border-color:var(--green)}
+  input[aria-invalid="true"]{border-color:var(--red)}
+  .error{color:var(--red);font-size:13.5px;min-height:1.2em;margin:8px 0 0}
+  .form-row{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:4px}
+  .form-note{color:var(--faint);font-size:13.5px;margin:0;max-width:420px}
+  .prepared{display:none;border:1px solid var(--green-dim);background:rgba(124,252,0,.05);border-radius:12px;padding:22px}
   .prepared.show{display:block}
-  .prepared p{margin:0 0 10px}
-  .prepared a.button{
-    display:inline-block;
-    background:var(--green);
-    color:#0a1400;
-    font-weight:800;
-    text-decoration:none;
-    padding:12px 18px;
-    border-radius:10px;
-  }
-  .prepared code{word-break:break-all;color:var(--muted);font-size:.88rem}
+  .prepared p{margin:0 0 14px;color:var(--muted);font-size:15px}
+  .prepared p strong{color:var(--text)}
+  .prepared .hint{font-size:13.5px;color:var(--faint);margin:14px 0 0}
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-  .card{
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:24px;
-  }
-  .card h3{margin:0 0 8px;font-size:1.1rem}
-  .card p{margin:0;color:var(--muted)}
-  .step-num{
-    display:inline-flex;align-items:center;justify-content:center;
-    width:36px;height:36px;border-radius:50%;
-    background:var(--green);color:#0a1400;font-weight:800;margin-bottom:14px;
-  }
-  ul.checks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-  ul.checks li{
-    background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
-  }
-  ul.checks strong{display:block;margin-bottom:2px}
-  ul.checks span{color:var(--muted)}
+  /* how it works */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+  .step{padding:32px 32px 8px 0;border-right:1px solid var(--line)}
+  .step + .step{padding-left:32px}
+  .step:last-child{border-right:0}
+  .step .n{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--green);letter-spacing:.1em}
+  .step h3{font-size:21px;margin:18px 0 10px}
+  .step p{color:var(--muted);font-size:15px;margin:0;max-width:320px}
 
-  .report{
-    background:#070b08;
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:26px;
-    overflow-x:auto;
+  /* checks table */
+  .checks{border-top:1px solid var(--line)}
+  .check{
+    display:grid;grid-template-columns:56px minmax(0,4fr) minmax(0,6fr) auto;gap:24px;align-items:baseline;
+    padding:22px 0;border-bottom:1px solid var(--line);transition:background .15s;
   }
-  .report .sample-label{
-    display:inline-block;background:var(--green-soft);color:var(--green);
-    border:1px solid var(--line);border-radius:999px;
-    padding:4px 12px;font-size:.85rem;font-weight:700;margin-bottom:16px;
-  }
-  .report h3{margin:0 0 6px}
-  .report .meta{color:var(--muted);font-size:.92rem;margin:0 0 18px}
-  .report h4{margin:20px 0 6px;font-size:1rem;color:var(--green)}
-  .report p,.report li{color:#d8e4da}
-  .report ul{margin:6px 0;padding-left:20px}
-  .verdict{
-    border-left:4px solid var(--green);
-    background:var(--green-soft);
-    padding:12px 16px;border-radius:0 12px 12px 0;
-  }
+  .check:hover{background:rgba(255,255,255,.015)}
+  .check .idx{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--faint)}
+  .check h3{font-size:18px}
+  .check p{color:var(--muted);font-size:15px;margin:0;max-width:520px}
+  .check .kind{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
 
-  .safety{
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:28px;
+  /* report */
+  .report-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(40px,6vw,80px);align-items:start}
+  .report-sticky{position:sticky;top:100px}
+  .report .panel-body{padding:8px 24px 24px}
+  .report h3{font-size:19px;padding-top:20px}
+  .report .meta{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--faint);margin:6px 0 0}
+  .report h4{
+    font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);margin:28px 0 4px;display:flex;align-items:center;gap:10px;
   }
-  .safety ul{margin:12px 0 0;padding-left:20px;color:var(--muted)}
-  .safety li{margin-bottom:8px}
-  .safety strong{color:var(--text)}
+  .report h4::after{content:"";flex:1;height:1px;background:var(--line)}
+  .finding{display:flex;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line);align-items:flex-start}
+  .finding:last-of-type{border-bottom:0}
+  .finding .tag{margin-top:2px}
+  .finding p{margin:0;font-size:14.5px;color:var(--muted)}
+  .finding p strong{color:var(--text);font-weight:600}
+  .finding code{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--text);background:rgba(255,255,255,.05);padding:1px 6px;border-radius:4px}
 
-  .price{
-    text-align:center;
-    background:linear-gradient(180deg,var(--panel-2),var(--panel));
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:36px 28px;
+  /* safety + pricing */
+  .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,80px);align-items:start}
+  .rules{border-top:1px solid var(--line)}
+  .rule{display:grid;grid-template-columns:auto 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+  .rule .mark{font-family:"JetBrains Mono",monospace;color:var(--green);font-size:14px;padding-top:2px}
+  .rule p{margin:0;color:var(--muted);font-size:15px}
+  .rule p strong{color:var(--text);font-weight:600}
+  .price-amount{font-family:"Space Grotesk",sans-serif;font-size:clamp(72px,10vw,120px);font-weight:700;letter-spacing:-.04em;line-height:.95}
+  .price-amount .per{font-size:18px;color:var(--faint);letter-spacing:0;font-weight:500}
+  .price-note{color:var(--muted);max-width:480px;margin:24px 0 32px;font-size:16px}
+
+  footer{padding:56px 0 64px}
+  .footer-top{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start}
+  .footer-brand{font-family:"Space Grotesk",sans-serif;font-size:28px;font-weight:700;letter-spacing:.04em}
+  .footer-brand .dot{color:var(--green)}
+  footer p{color:var(--faint);font-size:14px;margin:8px 0 0}
+  .footer-links{display:flex;gap:28px;flex-wrap:wrap}
+  .footer-links a{color:var(--muted);text-decoration:none;font-size:14px}
+  .footer-links a:hover{color:var(--text)}
+  .footer-base{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--faint);letter-spacing:.05em}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .status i{animation:none}
   }
-  .price .amount{font-size:3rem;font-weight:800;color:var(--green);line-height:1;margin:10px 0}
-  .price p{color:var(--muted);max-width:560px;margin:0 auto}
-
-  footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);font-size:.95rem}
-  .footer-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-  @media (max-width:560px){
-    .hero{padding:36px 0 28px}
-    section{padding:34px 0}
-    .scan-card,.safety,.report,.price{padding:22px 18px}
-    .nav nav{gap:14px}
+  @media (max-width:900px){
+    .hero-grid,.sec-head,.scan-grid,.report-grid,.split{grid-template-columns:1fr}
+    .sec-head .lede{justify-self:start}
+    .report-sticky{position:static}
+    .steps{grid-template-columns:1fr}
+    .step{border-right:0;border-bottom:1px solid var(--line);padding:28px 0}
+    .step + .step{padding-left:0}
+    .step:last-child{border-bottom:0}
+    .check{grid-template-columns:40px 1fr;gap:8px 16px}
+    .check p{grid-column:2}
+    .check .kind{display:none}
+    .nav nav{display:none}
   }
 </style>
 </head>
@@ -197,8 +244,8 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="Kilko home">
-      <img src="kilko-logo.jpg" alt="" width="44" height="44">
-      KILKO
+      <img src="kilko-logo.jpg" alt="" width="32" height="32">
+      KILKO<span class="dot">.</span>
     </a>
     <nav aria-label="Page sections">
       <a href="#how">How it works</a>
@@ -207,22 +254,58 @@
       <a href="#safety">Safety</a>
       <a href="#pricing">Pricing</a>
     </nav>
+    <a class="nav-cta" href="#scan">Request a scan</a>
   </div>
 </header>
 
 <main id="top">
-  <div class="wrap">
-    <div class="hero">
-      <img class="logo" src="kilko-logo.jpg" alt="Kilko robot logo: a white robot with glowing green eyes clicking above the word KLIKO" width="1280" height="853">
-      <h1 class="tagline">Let it click. <span class="accent">Find what breaks.</span></h1>
-      <p class="lede">Kilko clicks through your website like a first-time user, presses the buttons, fills the forms with fake test data, and emails you a plain-language report of everything that broke.</p>
-      <p class="pill">Free while Kilko is in early access</p>
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <p class="status"><i aria-hidden="true"></i> Early access · Free</p>
+        <h1>Let it click.<span class="dim">Find what <span class="accent">breaks.</span></span></h1>
+        <p class="lede">Kilko clicks through your website like a first-time user. It presses the buttons, fills the forms with fake test data, and emails you a plain-language report of everything that broke.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#scan">Request a free scan <span class="arr" aria-hidden="true">→</span></a>
+          <a class="text-link" href="#sample">See a sample report</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>60</strong>max steps per run</div>
+          <div><strong>0</strong>real data used</div>
+          <div><strong>Free</strong>while in early access</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="panel" aria-label="Preview of a Kilko report">
+          <div class="panel-head">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>kilko — report</span>
+            <span>sample</span>
+          </div>
+          <div class="panel-body">
+            <div class="run-line"><b>“Book a call” button</b><span class="tag tag-broke">BROKE</span></div>
+            <div class="run-line"><b>Newsletter form</b><span class="tag tag-broke">BROKE</span></div>
+            <div class="run-line"><b>“Watch demo” button</b><span class="tag tag-quiet">NO RESPONSE</span></div>
+            <div class="run-line"><b>“Pay now” button</b><span class="tag tag-skip">SKIPPED</span></div>
+            <div class="run-line"><b>Navigation + pricing toggle</b><span class="tag tag-pass">WORKED</span></div>
+            <p class="verdict-line"><strong>Verdict:</strong> 24 interactions across 3 pages. 2 broke, 1 gave no visible response, 1 skipped for safety.</p>
+          </div>
+        </div>
+        <p class="panel-caption">Fig. 01 — Report format, illustrative findings</p>
+      </div>
     </div>
+  </div>
 
-    <section id="scan" aria-labelledby="scan-heading">
-      <div class="scan-card">
-        <h2 id="scan-heading">Request a free scan</h2>
-        <p class="section-lede">Enter your website and the email for your report. This prepares a scan request in your email app, addressed to Kilko. You press send, we run the scan, and your report comes back by email.</p>
+  <section id="scan" aria-labelledby="scan-heading">
+    <div class="wrap scan-grid">
+      <figure class="scan-aside reveal">
+        <img src="kilko-logo.jpg" alt="Kilko robot logo: a white robot with glowing green eyes clicking above the word KLIKO" width="1280" height="853">
+        <figcaption>Kilko — the clicker</figcaption>
+      </figure>
+      <div>
+        <p class="eyebrow"><span class="num">01</span> Request a scan</p>
+        <h2 id="scan-heading">Send a URL.<br><span class="dim">Get the truth back.</span></h2>
+        <p class="lede" style="margin-bottom:36px">Enter your website and the email for your report. This prepares a scan request in your email app, addressed to Kilko. You press send, we run the scan, and your report comes back by email.</p>
         <form id="scan-form" novalidate>
           <div>
             <label for="site-url">Website URL</label>
@@ -234,117 +317,158 @@
             <input type="email" id="report-email" name="report-email" placeholder="you@example.com" autocomplete="email" required aria-describedby="email-error">
             <p class="error" id="email-error" role="alert"></p>
           </div>
-          <button type="submit">Prepare my scan request</button>
-          <p class="form-note">No account, no card. Scans are run for you and reports are emailed back, usually within a few days while Kilko is in early access.</p>
+          <div class="form-row">
+            <button class="btn-primary" type="submit">Prepare my scan request <span class="arr" aria-hidden="true">→</span></button>
+            <p class="form-note">No account, no card. Reports are emailed back, usually within a few days while Kilko is in early access.</p>
+          </div>
           <div class="prepared" id="prepared" aria-live="polite">
             <p><strong>Your scan request is ready.</strong> Open it in your email app and press send. Nothing is submitted until you do.</p>
-            <p><a class="button" id="mailto-link" href="mailto:kilko.scans@gmail.com">Open scan request email</a></p>
+            <a class="btn-primary" id="mailto-link" href="mailto:kilko.scans@gmail.com">Open scan request email <span class="arr" aria-hidden="true">→</span></a>
             <p class="hint">If the button does not open your email app, write to <a href="mailto:kilko.scans@gmail.com">kilko.scans@gmail.com</a> with your website URL and where to send the report.</p>
           </div>
         </form>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="how" aria-labelledby="how-heading">
-      <h2 id="how-heading">How it works</h2>
-      <p class="section-lede">Built for indie makers, small agencies and small organisations who cannot afford a QA team, but still need someone to actually click everything before their users do.</p>
-      <div class="grid">
-        <article class="card">
-          <span class="step-num" aria-hidden="true">1</span>
+  <section id="how" class="band" aria-labelledby="how-heading">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow"><span class="num">02</span> How it works</p>
+          <h2 id="how-heading">Someone has to click<br><span class="dim">everything. Make it Kilko.</span></h2>
+        </div>
+        <p class="lede">Built for indie makers, small agencies and small organisations who cannot afford a QA team, but still need every button pressed before their users press it.</p>
+      </div>
+      <div class="steps">
+        <article class="step reveal">
+          <span class="n">/ 01</span>
           <h3>Send your URL</h3>
           <p>Request a scan above. Public pages work best. Kilko visits your site the way a new visitor would, with no login and no special setup.</p>
         </article>
-        <article class="card">
-          <span class="step-num" aria-hidden="true">2</span>
+        <article class="step reveal">
+          <span class="n">/ 02</span>
           <h3>Kilko clicks through</h3>
           <p>It follows links, presses buttons and fills forms with clearly fake test data, watching for errors, failed requests and controls that do nothing.</p>
         </article>
-        <article class="card">
-          <span class="step-num" aria-hidden="true">3</span>
+        <article class="step reveal">
+          <span class="n">/ 03</span>
           <h3>You get the report</h3>
           <p>A plain-language email report: what broke, what gave no visible response, what was skipped for safety, and what worked.</p>
         </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="checks" aria-labelledby="checks-heading">
-      <h2 id="checks-heading">What it checks</h2>
-      <p class="section-lede">The things that quietly cost you sign-ups, sales and trust when nobody has clicked them since launch day.</p>
-      <ul class="checks">
-        <li><strong>Buttons and links</strong><span>Every clickable element it can reach, pressed and observed for a visible response.</span></li>
-        <li><strong>Forms, with fake data</strong><span>Fields filled with test values like “Test User” and test@example.com, so validation and dead ends surface safely.</span></li>
-        <li><strong>Console and page errors</strong><span>JavaScript errors that break features silently, recorded in the order they happened.</span></li>
-        <li><strong>Failed requests</strong><span>Broken API calls, missing files and network failures behind the page.</span></li>
-        <li><strong>Unresponsive elements</strong><span>Controls that look alive but do nothing when clicked, flagged separately from real errors.</span></li>
-        <li><strong>Hidden and disabled controls</strong><span>Buttons your visitors cannot reach or use, listed so you can decide if that is intended.</span></li>
-      </ul>
-    </section>
-
-    <section id="sample" aria-labelledby="sample-heading">
-      <h2 id="sample-heading">Sample report</h2>
-      <p class="section-lede">This is the real format Kilko reports use, shown with sample findings so you can see exactly what lands in your inbox.</p>
-      <div class="report">
-        <span class="sample-label">Sample report — illustrative findings</span>
-        <h3>QA Clickthrough — https://your-website.com/</h3>
-        <p class="meta">Run: sample. Max steps 60, max depth 2.</p>
-        <p class="verdict"><strong>Verdict:</strong> Tried 24 interactions across 3 page(s). 2 broke, 1 gave no visible response, 1 skipped, 4 not interactable.</p>
-
-        <h4>Everything that broke</h4>
-        <ul>
-          <li><strong>“Book a call” (button)</strong> on the homepage — click raised a page error and the booking panel never opened.</li>
-          <li><strong>Newsletter form</strong> in the footer — submitting fake test data failed with a network request error (404).</li>
-        </ul>
-
-        <h4>No visible response (not errors)</h4>
-        <ul>
-          <li><strong>“Watch demo” (button)</strong> — click produced no observable change and no error. Not counted as broken.</li>
-        </ul>
-
-        <h4>Skipped (safety)</h4>
-        <ul>
-          <li><strong>“Pay now” (button)</strong> — skipped. Kilko never pays, checks out, deletes, or sends real messages.</li>
-        </ul>
-
-        <h4>What worked</h4>
-        <ul>
-          <li>Main navigation, pricing toggle and contact form validation all responded as expected.</li>
-        </ul>
-
-        <h4>Notes</h4>
-        <ul>
-          <li>Only fake test data was typed (Test User, test@example.com, 0000000000). No real personal data was used.</li>
-        </ul>
+  <section id="checks" aria-labelledby="checks-heading">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow"><span class="num">03</span> What it checks</p>
+          <h2 id="checks-heading">The quiet failures<br><span class="dim">that cost you users.</span></h2>
+        </div>
+        <p class="lede">The things that silently cost you sign-ups, sales and trust when nobody has clicked them since launch day.</p>
       </div>
-    </section>
-
-    <section id="safety" aria-labelledby="safety-heading">
-      <div class="safety">
-        <h2 id="safety-heading">Safety promise</h2>
-        <p class="section-lede" style="margin-bottom:0">Kilko is designed to explore, not to transact. These rules are built into the scanner itself, not left to chance.</p>
-        <ul>
-          <li><strong>Never pays or checks out.</strong> Payment and checkout controls are skipped.</li>
-          <li><strong>Never deletes anything.</strong> Destructive actions are out of bounds.</li>
-          <li><strong>Never sends real messages.</strong> Forms that would email or message real people are filled, not submitted.</li>
-          <li><strong>Fake test data only.</strong> Names, emails and numbers are obvious test values.</li>
-          <li><strong>Honest reporting.</strong> “No visible response” is reported separately from “broke”, so you are never sold a false alarm.</li>
-        </ul>
+      <div class="checks">
+        <div class="check reveal"><span class="idx">01</span><h3>Buttons and links</h3><p>Every clickable element it can reach, pressed and observed for a visible response.</p><span class="kind">Interaction</span></div>
+        <div class="check reveal"><span class="idx">02</span><h3>Forms, with fake data</h3><p>Fields filled with test values like “Test User” and test@example.com, so validation and dead ends surface safely.</p><span class="kind">Interaction</span></div>
+        <div class="check reveal"><span class="idx">03</span><h3>Console and page errors</h3><p>JavaScript errors that break features silently, recorded in the order they happened.</p><span class="kind">Runtime</span></div>
+        <div class="check reveal"><span class="idx">04</span><h3>Failed requests</h3><p>Broken API calls, missing files and network failures behind the page.</p><span class="kind">Network</span></div>
+        <div class="check reveal"><span class="idx">05</span><h3>Unresponsive elements</h3><p>Controls that look alive but do nothing when clicked, flagged separately from real errors.</p><span class="kind">Interaction</span></div>
+        <div class="check reveal"><span class="idx">06</span><h3>Hidden and disabled controls</h3><p>Buttons your visitors cannot reach or use, listed so you can decide if that is intended.</p><span class="kind">Audit</span></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="pricing" aria-labelledby="pricing-heading">
-      <div class="price">
-        <h2 id="pricing-heading">Pricing</h2>
-        <p class="amount">Free</p>
-        <p>Kilko is free while it is in early access. Send a URL, get a report, fix what matters. If paid plans arrive later, early users will hear about it first, and nothing you request now will be charged.</p>
+  <section id="sample" class="band" aria-labelledby="sample-heading">
+    <div class="wrap report-grid">
+      <div class="report-sticky">
+        <p class="eyebrow"><span class="num">04</span> Sample report</p>
+        <h2 id="sample-heading">Exactly what lands<br><span class="dim">in your inbox.</span></h2>
+        <p class="lede">The real format Kilko reports use, shown with sample findings. Broken, quiet, skipped and working are kept separate, so you are never sold a false alarm.</p>
       </div>
-    </section>
-  </div>
+      <div class="panel report reveal">
+        <div class="panel-head">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>qa-clickthrough — report</span>
+          <span class="tag tag-skip">SAMPLE</span>
+        </div>
+        <div class="panel-body">
+          <h3>QA Clickthrough — your-website.com</h3>
+          <p class="meta">RUN: SAMPLE · MAX STEPS 60 · MAX DEPTH 2 · FAKE DATA ONLY</p>
+          <p class="verdict-line"><strong>Verdict:</strong> Tried 24 interactions across 3 page(s). 2 broke, 1 gave no visible response, 1 skipped, 4 not interactable.</p>
+
+          <h4>Everything that broke</h4>
+          <div class="finding"><span class="tag tag-broke">BROKE</span><p><strong>“Book a call” (button)</strong> on the homepage — click raised a page error and the booking panel never opened.</p></div>
+          <div class="finding"><span class="tag tag-broke">BROKE</span><p><strong>Newsletter form</strong> in the footer — submitting fake test data failed with a network request error <code>404</code>.</p></div>
+
+          <h4>No visible response (not errors)</h4>
+          <div class="finding"><span class="tag tag-quiet">QUIET</span><p><strong>“Watch demo” (button)</strong> — click produced no observable change and no error. Not counted as broken.</p></div>
+
+          <h4>Skipped (safety)</h4>
+          <div class="finding"><span class="tag tag-skip">SKIPPED</span><p><strong>“Pay now” (button)</strong> — skipped. Kilko never pays, checks out, deletes, or sends real messages.</p></div>
+
+          <h4>What worked</h4>
+          <div class="finding"><span class="tag tag-pass">WORKED</span><p>Main navigation, pricing toggle and contact form validation all responded as expected.</p></div>
+
+          <h4>Notes</h4>
+          <div class="finding"><span class="tag tag-skip">NOTE</span><p>Only fake test data was typed (Test User, test@example.com, 0000000000). No real personal data was used.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="safety" aria-labelledby="safety-heading">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow"><span class="num">05</span> Safety promise</p>
+        <h2 id="safety-heading">Designed to explore.<br><span class="dim">Never to transact.</span></h2>
+        <p class="lede">These rules are built into the scanner itself, not left to chance or good intentions.</p>
+      </div>
+      <div class="rules">
+        <div class="rule reveal"><span class="mark" aria-hidden="true">—</span><p><strong>Never pays or checks out.</strong> Payment and checkout controls are skipped.</p></div>
+        <div class="rule reveal"><span class="mark" aria-hidden="true">—</span><p><strong>Never deletes anything.</strong> Destructive actions are out of bounds.</p></div>
+        <div class="rule reveal"><span class="mark" aria-hidden="true">—</span><p><strong>Never sends real messages.</strong> Forms that would email or message real people are filled, not submitted.</p></div>
+        <div class="rule reveal"><span class="mark" aria-hidden="true">—</span><p><strong>Fake test data only.</strong> Names, emails and numbers are obvious test values.</p></div>
+        <div class="rule reveal"><span class="mark" aria-hidden="true">—</span><p><strong>Honest reporting.</strong> “No visible response” is reported separately from “broke”, so you are never sold a false alarm.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="band" aria-labelledby="pricing-heading">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow"><span class="num">06</span> Pricing</p>
+        <h2 id="pricing-heading">Free while it<br><span class="dim">earns its keep.</span></h2>
+      </div>
+      <div>
+        <p class="price-amount">Free<span class="per"> / early access</span></p>
+        <p class="price-note">Kilko is free while it is in early access. Send a URL, get a report, fix what matters. If paid plans arrive later, early users will hear about it first, and nothing you request now will be charged.</p>
+        <a class="btn-primary" href="#scan">Request a free scan <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
-  <div class="wrap footer-grid">
-    <p><strong>KILKO</strong> — Let it click. Find what breaks.</p>
-    <p>Scan requests and questions: <a href="mailto:kilko.scans@gmail.com">kilko.scans@gmail.com</a></p>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <p class="footer-brand">KILKO<span class="dot">.</span></p>
+        <p>Let it click. Find what breaks.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#how">How it works</a>
+        <a href="#checks">What it checks</a>
+        <a href="#sample">Sample report</a>
+        <a href="#safety">Safety</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+    </div>
+    <div class="footer-base">
+      <span>SCAN REQUESTS + QUESTIONS</span>
+      <a href="mailto:kilko.scans@gmail.com" style="color:var(--muted)">kilko.scans@gmail.com</a>
+    </div>
   </div>
 </footer>
 
@@ -440,6 +564,20 @@
       prepared.classList.remove('show');
     });
   });
+
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
 })();
 </script>
 </body>
